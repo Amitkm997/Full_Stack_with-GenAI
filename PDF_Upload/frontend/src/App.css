@@ -1,169 +1,50 @@
-* {
-  box-sizing: border-box;
+body { margin: 0; display: block; background: #f2f6f7; color-scheme: light; }
+#root { margin: 0; max-width: none; padding: 0; text-align: left; }
+.reader, .reader * { box-sizing: border-box; }
+.reader {
+  width: min(960px, 92%); margin: 0 auto; padding: 3rem 0;
+  font: 1rem/1.55 system-ui, sans-serif; color: #183047; overflow-wrap: anywhere;
 }
-
-body {
-
-  margin: 0;
-
-  font-family: Arial, sans-serif;
-
-  background: #f1f5f9;
-
-  color: #172033;
-
+.reader :is(h1,h2,h3,p,ul) { margin: 0; }
+.reader h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: -.04em; line-height: 1.15; }
+.reader h2 { font-size: 1.25rem; }
+.reader h3 { margin-top: 1.3rem; color: #086b66; }
+.reader p { margin-top: .4rem; color: #4c6272; }
+.reader > * + * { margin-top: 1.25rem; }
+.reader .panel, .reader .score {
+  background: white; border: 1px solid #dae4e9; border-radius: 18px;
+  padding: clamp(1rem, 3vw, 1.65rem); min-width: 0;
 }
-
-.container {
-
-  max-width: 1000px;
-
-  margin: auto;
-
-  padding: 32px 20px;
-
+.reader form > label:first-child { font-weight: 650; }
+.reader input[type=file] { display: block; width: 100%; margin-top: .8rem; font: inherit; }
+.reader button, .reader input::file-selector-button {
+  font: inherit; font-weight: 600; border: 0; border-radius: 9px;
+  padding: .65rem 1.1rem; cursor: pointer; color: white; background: #066d65;
 }
-
-header {
-
-  text-align: center;
-
-  margin-bottom: 30px;
-
-}
-
-header h1 {
-
-  font-size: 36px;
-
-  margin-bottom: 10px;
-
-}
-
-.upload-card,
-.card {
-
-  background: white;
-
-  border: 1px solid #e2e8f0;
-
-  border-radius: 14px;
-
-  padding: 24px;
-
-  margin-bottom: 20px;
-
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-
-}
-
-.upload-card {
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 18px;
-
-}
-
-button {
-
-  padding: 14px 20px;
-
-  border: none;
-
-  border-radius: 8px;
-
-  background: #2563eb;
-
-  color: white;
-
-  font-size: 16px;
-
-  cursor: pointer;
-
-}
-
-button:disabled {
-
-  opacity: 0.5;
-
-  cursor: not-allowed;
-
-}
-
-.consent {
-
-  display: flex;
-
-  align-items: flex-start;
-
-  gap: 10px;
-
-  font-size: 14px;
-
-}
-
-.skills {
-
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 10px;
-
-}
-
-.skill {
-
-  background: #dbeafe;
-
-  color: #1d4ed8;
-
-  padding: 9px 15px;
-
-  border-radius: 20px;
-
-}
-
-.entry {
-
-  border-bottom: 1px solid #e2e8f0;
-
-  padding: 16px 0;
-
-}
-
-.entry:last-child {
-
-  border-bottom: none;
-
-}
-
-.error {
-
-  color: #b91c1c;
-
-}
-
-.notice {
-
-  color: #64748b;
-
-  font-size: 14px;
-
-}
-
-@media (max-width: 600px) {
-
-  header h1 {
-    font-size: 28px;
-  }
-
-  .card,
-  .upload-card {
-    padding: 18px;
-  }
-
+.reader input::file-selector-button { color: #075b56; background: #e3f4ef; margin-right: .8rem; }
+.reader button:disabled { background: #536676; cursor: not-allowed; }
+.reader .consent { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0; }
+.reader input[type=checkbox] { margin: .25rem 0; width: 1rem; height: 1rem; flex: none; accent-color: #066d65; }
+.reader [role=alert] { color: #a62735; }
+.reader [role=status] { color: #086b66; font-weight: 650; }
+.reader .review { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.reader .wide, .reader .score { grid-column: 1 / -1; }
+.reader .score { display: flex; gap: 1rem; justify-content: space-between; align-items: center; background: #12314b; color: white; }
+.reader .score p, .reader small { color: #c8e0ee; }
+.reader .rating { width: 30%; }
+.reader .rating strong { font-size: 2rem; }
+.reader small { font-size: 1rem; }
+.reader progress { display: block; width: 100%; accent-color: #55ddbc; }
+.reader .bullets { padding-left: 1.25rem; }
+.reader .bullets li { margin-top: .55rem; }
+.reader li::marker { color: #08736b; }
+.reader .tags { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin-top: .7rem; list-style: none; }
+.reader .tags li { border-radius: 12px; padding: .25rem .75rem; background: #e6f5f1; color: #065a55; font-size: .92rem; }
+.reader article { padding-top: .8rem; }
+.reader article + article { margin-top: 1rem; border-top: 1px solid #dae4e9; }
+@media (max-width: 660px) {
+  .reader { padding: 1.5rem 0; }
+  .reader .review { grid-template-columns: 1fr; }
+  .reader .score { flex-direction: column; align-items: stretch; }
+  .reader .rating, .reader button { width: 100%; }
 }

@@ -21,7 +21,15 @@ export const resumeSchema=z.object({
             )
         })
     ),
-    summary:z.string()
+    summary:z.string(),
+    analysis: z.object({
+        resumeScore: z.number().int().min(0).max(100),
+        strengths: z.array(z.string()),
+        weaknesses: z.array(z.string()),
+        missingSkills: z.array(z.string()),
+        recommendedRoles: z.array(z.string()),
+        improvementSuggestions: z.array(z.string())
+    })
 });
 
 export const resumeJsonSchema=z.toJSONSchema(
